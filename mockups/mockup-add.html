@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<!-- STATIC MOCKUP — add/edit item form. Shows the shared fields + per-type fields.
+     The type selector swaps which extra fields show (tiny inline script, mock only). -->
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>schedule — add</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/mockup.css" />
+<style>
+  .typepick { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px; }
+  .typepick .tab { flex:1; text-align:center; }
+  .priopick { display:flex; gap:8px; }
+  .priopick .pill { cursor:pointer; }
+  .row2 { display:flex; gap:12px; }
+  .row2 .field { flex:1; }
+  .chanpick { display:flex; gap:8px; flex-wrap:wrap; }
+  .chanpick .chan { cursor:pointer; padding:6px 12px; }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <div class="topbar">
+    <a class="gear" href="mockup-day-view.html" title="back">‹ back</a>
+    <span class="brand">✦ schedule</span>
+  </div>
+
+  <div class="pagehead" style="margin-bottom:18px;">
+    <div class="sparkle">⋆ ˚ ｡ ⋆</div>
+    <h1>New item</h1>
+  </div>
+
+  <div class="typepick">
+    <span class="tab active" data-type="event">Event</span>
+    <span class="tab" data-type="routine">Routine</span>
+    <span class="tab" data-type="todo">To-do</span>
+    <span class="tab" data-type="note">Note</span>
+  </div>
+
+  <section class="card">
+    <div class="field">
+      <label>Title</label>
+      <input class="input" placeholder="e.g. Dentist appointment" />
+    </div>
+
+    <!-- EVENT fields -->
+    <div class="typefields" data-type="event">
+      <div class="row2">
+        <div class="field"><label>Start</label><input class="input" type="datetime-local" /></div>
+        <div class="field"><label>End</label><input class="input" type="datetime-local" /></div>
+      </div>
+    </div>
+
+    <!-- ROUTINE fields -->
+    <div class="typefields" data-type="routine" hidden>
+      <div class="field">
+        <label>Cadence</label>
+        <input class="input" placeholder="every 2 days · twice a week · Mon/Wed/Fri" />
+      </div>
+      <div class="field">
+        <label>Ordered steps (optional)</label>
+        <input class="input" placeholder="Cleanser → Toner → Serum → SPF" />
+      </div>
+    </div>
+
+    <!-- TODO fields -->
+    <div class="typefields" data-type="todo" hidden>
+      <div class="field">
+        <label>List</label>
+        <input class="input" value="Day" />
+        <div class="sub" style="margin-top:6px;">day · week · month · year</div>
+      </div>
+    </div>
+
+    <!-- NOTE fields -->
+    <div class="typefields" data-type="note" hidden>
+      <div class="field"><label>Note</label><input class="input" placeholder="what to remember" /></div>
+      <div class="field"><label>Pin to date (optional)</label><input class="input" type="date" /></div>
+    </div>
+
+    <div class="field">
+      <label>Priority</label>
+      <div class="priopick">
+        <span class="pill p-low">low</span>
+        <span class="pill p-med">medium</span>
+        <span class="pill p-high">high</span>
+      </div>
+    </div>
+
+    <!-- reminder (shown for note/event/todo; routines reminded by cadence) -->
+    <div class="field">
+      <label>Reminder</label>
+      <div class="row2">
+        <div class="field" style="margin:0;"><input class="input" placeholder="exact time" type="time" /></div>
+        <div class="field" style="margin:0;"><input class="input" placeholder="or: 30 min before" /></div>
+      </div>
+      <div class="chanpick" style="margin-top:10px;">
+        <span class="chan">in-app</span><span class="chan">sms</span><span class="chan off">email</span>
+      </div>
+    </div>
+
+    <div class="btn-row" style="margin-top:6px;">
+      <a class="btn" href="mockup-day-view.html">Save</a>
+      <a class="btn" href="mockup-day-view.html" style="border-color:var(--border);color:var(--text-dim);">Cancel</a>
+    </div>
+  </section>
+
+  <div class="foot">─── ✿ ───</div>
+</div>
+
+<script>
+  // mock-only: swap type-specific fields
+  const types = document.querySelectorAll('.typepick .tab');
+  const blocks = document.querySelectorAll('.typefields');
+  types.forEach(t => t.addEventListener('click', () => {
+    types.forEach(x => x.classList.remove('active'));
+    t.classList.add('active');
+    blocks.forEach(b => b.hidden = (b.dataset.type !== t.dataset.type));
+  }));
+</script>
+</body>
+</html>

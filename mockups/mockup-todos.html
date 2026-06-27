@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<!-- STATIC MOCKUP — to-do lists with day/week/month/year scopes. Sample data, no logic.
+     The scope tabs are clickable and swap which list shows (tiny inline script, mock only). -->
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>schedule — to-dos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/mockup.css" />
+</head>
+<body>
+<div class="app">
+
+  <div class="topbar">
+    <span class="brand">✦ schedule</span>
+    <a class="gear" href="mockup-settings.html" title="settings">⚙</a>
+  </div>
+
+  <div class="pagehead">
+    <div class="sparkle">⋆ ˚ ｡ ⋆</div>
+    <h1>To-do</h1>
+    <div class="sub">FOUR LISTS · ONE BRAIN</div>
+  </div>
+
+  <div class="tabs">
+    <span class="tab active" data-scope="day">Day</span>
+    <span class="tab" data-scope="week">Week</span>
+    <span class="tab" data-scope="month">Month</span>
+    <span class="tab" data-scope="year">Year</span>
+  </div>
+
+  <!-- DAY -->
+  <section class="card scope" data-scope="day">
+    <h2>Today <span class="n">· 1/3 done</span></h2>
+    <div class="row"><div class="box" onclick="this.classList.toggle('on')"></div><div class="body"><div class="title">Submit tax form</div><div class="meta"><span class="pill p-high">high</span></div></div></div>
+    <div class="row"><div class="box" onclick="this.classList.toggle('on')"></div><div class="body"><div class="title">Reply to landlord email</div><div class="meta"><span class="pill p-med">medium</span></div></div></div>
+    <div class="row"><div class="box on"></div><div class="body done"><div class="title">Water the plants</div><div class="meta"><span class="pill p-low">low</span></div></div></div>
+  </section>
+
+  <!-- WEEK -->
+  <section class="card scope" data-scope="week" hidden>
+    <h2>This week <span class="n">· 0/3 done</span></h2>
+    <div class="row"><div class="box" onclick="this.classList.toggle('on')"></div><div class="body"><div class="title">Finish portfolio redesign</div><div class="meta"><span class="pill p-high">high</span></div></div></div>
+    <div class="row"><div class="box" onclick="this.classList.toggle('on')"></div><div class="body"><div class="title">Grocery shop for the week</div><div class="meta"><span class="pill p-med">medium</span></div></div></div>
+    <div class="row"><div class="box" onclick="this.classList.toggle('on')"></div><div class="body"><div class="title">Call grandma</div><div class="meta"><span class="pill p-low">low</span></div></div></div>
+  </section>
+
+  <!-- MONTH -->
+  <section class="card scope" data-scope="month" hidden>
+    <h2>June <span class="n">· 1/3 done</span></h2>
+    <div class="row"><div class="box" onclick="this.classList.toggle('on')"></div><div class="body"><div class="title">Renew passport</div><div class="meta"><span class="pill p-high">high</span></div></div></div>
+    <div class="row"><div class="box on"></div><div class="body done"><div class="title">Pay quarterly insurance</div><div class="meta"><span class="pill p-med">medium</span></div></div></div>
+    <div class="row"><div class="box" onclick="this.classList.toggle('on')"></div><div class="body"><div class="title">Deep-clean the apartment</div><div class="meta"><span class="pill p-low">low</span></div></div></div>
+  </section>
+
+  <!-- YEAR -->
+  <section class="card scope" data-scope="year" hidden>
+    <h2>2026 <span class="n">· 0/3 done</span></h2>
+    <div class="row"><div class="box" onclick="this.classList.toggle('on')"></div><div class="body"><div class="title">Learn to play piano</div><div class="meta"><span class="pill p-med">medium</span></div></div></div>
+    <div class="row"><div class="box" onclick="this.classList.toggle('on')"></div><div class="body"><div class="title">Visit Japan</div><div class="meta"><span class="pill p-high">high</span></div></div></div>
+    <div class="row"><div class="box" onclick="this.classList.toggle('on')"></div><div class="body"><div class="title">Read 24 books</div><div class="sub">aim: 2 / month</div><div class="meta"><span class="pill p-low">low</span></div></div></div>
+  </section>
+
+  <div class="foot">─── ✿ ───</div>
+</div>
+
+<a class="fab" href="mockup-add.html" title="add">+</a>
+
+<nav class="nav">
+  <a href="mockup-day-view.html"><span class="ic">◷</span><span class="lb">Today</span></a>
+  <a href="mockup-calendar.html"><span class="ic">▦</span><span class="lb">Calendar</span></a>
+  <a class="active" href="mockup-todos.html"><span class="ic">✓</span><span class="lb">To-dos</span></a>
+  <a href="mockup-routines.html"><span class="ic">↻</span><span class="lb">Routines</span></a>
+  <a href="mockup-notes.html"><span class="ic">✎</span><span class="lb">Notes</span></a>
+</nav>
+
+<script>
+  // mock-only: switch which scope list is visible
+  const tabs = document.querySelectorAll('.tab');
+  const lists = document.querySelectorAll('.scope');
+  tabs.forEach(t => t.addEventListener('click', () => {
+    tabs.forEach(x => x.classList.remove('active'));
+    t.classList.add('active');
+    lists.forEach(l => l.hidden = (l.dataset.scope !== t.dataset.scope));
+  }));
+</script>
+</body>
+</html>

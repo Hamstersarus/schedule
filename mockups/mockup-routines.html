@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<!-- STATIC MOCKUP — routines manager. Shows both cadence modes (flexible count,
+     fixed days) and ordered-steps routines. Sample data, no logic. -->
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>schedule — routines</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/mockup.css" />
+<style>
+  .cadence { font-size:10px; letter-spacing:.1em; text-transform:uppercase; color:var(--violet);
+    border:1px solid var(--border); border-radius:999px; padding:2px 8px; }
+  .weekdots { display:flex; gap:5px; margin-top:8px; }
+  .wd { width:24px; height:24px; border-radius:7px; display:grid; place-items:center;
+    font-size:10px; color:var(--text-dim); border:1px solid var(--border); }
+  .wd.on { color:#fff; border-color:transparent;
+    background:linear-gradient(135deg,var(--violet),var(--magenta));
+    box-shadow:0 0 10px rgba(179,136,255,.45); }
+  .progress { height:6px; border-radius:999px; background:rgba(58,45,92,.6); margin-top:9px; overflow:hidden; }
+  .progress > i { display:block; height:100%; border-radius:999px;
+    background:linear-gradient(90deg,var(--lavender),var(--pink)); box-shadow:0 0 10px var(--glow); }
+  .rhead { display:flex; align-items:center; justify-content:space-between; gap:10px; }
+  .rhead .title { font-size:15px; font-family:var(--display); font-weight:500; }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <div class="topbar">
+    <span class="brand">✦ schedule</span>
+    <a class="gear" href="mockup-settings.html" title="settings">⚙</a>
+  </div>
+
+  <div class="pagehead">
+    <div class="sparkle">⋆ ˚ ｡ ⋆</div>
+    <h1>Routines</h1>
+    <div class="sub">SO I DON'T HAVE TO REMEMBER</div>
+  </div>
+
+  <!-- flexible count -->
+  <section class="card">
+    <div class="rhead"><span class="title">Shampoo</span><span class="cadence">twice / week</span></div>
+    <div class="sub" style="margin-top:6px;">flexible count · <span class="count">1 of 2 done this week</span></div>
+    <div class="progress"><i style="width:50%"></i></div>
+  </section>
+
+  <!-- every N days -->
+  <section class="card">
+    <div class="rhead"><span class="title">Moisturize</span><span class="cadence">every 2 days</span></div>
+    <div class="sub" style="margin-top:6px;">last done yesterday · <span class="count">due tomorrow</span></div>
+  </section>
+
+  <!-- fixed days -->
+  <section class="card">
+    <div class="rhead"><span class="title">Take vitamins</span><span class="cadence">fixed days</span></div>
+    <div class="sub" style="margin-top:6px;">due on selected weekdays</div>
+    <div class="weekdots">
+      <span class="wd on">M</span><span class="wd">T</span><span class="wd on">W</span>
+      <span class="wd">T</span><span class="wd on">F</span><span class="wd">S</span><span class="wd">S</span>
+    </div>
+  </section>
+
+  <!-- ordered steps -->
+  <section class="card">
+    <div class="rhead"><span class="title">Skincare order</span><span class="cadence">ordered · daily</span></div>
+    <ol class="steps" style="margin-top:10px;">
+      <li><b>1.</b> Cleanser</li>
+      <li><b>2.</b> Toner</li>
+      <li><b>3.</b> Serum</li>
+      <li><b>4.</b> Moisturizer</li>
+      <li><b>5.</b> SPF (AM only)</li>
+    </ol>
+  </section>
+
+  <section class="card">
+    <div class="rhead"><span class="title">Medication</span><span class="cadence">ordered · daily</span></div>
+    <ol class="steps" style="margin-top:10px;">
+      <li><b>1.</b> Thyroid pill — empty stomach</li>
+      <li><b>2.</b> Wait 30 min</li>
+      <li><b>3.</b> Vitamin D + breakfast</li>
+    </ol>
+  </section>
+
+  <div class="foot">─── ✿ ───</div>
+</div>
+
+<a class="fab" href="mockup-add.html" title="add routine">+</a>
+
+<nav class="nav">
+  <a href="mockup-day-view.html"><span class="ic">◷</span><span class="lb">Today</span></a>
+  <a href="mockup-calendar.html"><span class="ic">▦</span><span class="lb">Calendar</span></a>
+  <a href="mockup-todos.html"><span class="ic">✓</span><span class="lb">To-dos</span></a>
+  <a class="active" href="mockup-routines.html"><span class="ic">↻</span><span class="lb">Routines</span></a>
+  <a href="mockup-notes.html"><span class="ic">✎</span><span class="lb">Notes</span></a>
+</nav>
+</body>
+</html>
