@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<!-- schedule — the real app. Milestone 1 (skeleton + storage) and the first
+     slice of milestone 2 (today's to-do list, persisted to localStorage).
+     Opens by double-clicking; no build, no server. -->
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>schedule</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+<div class="app">
+
+  <div class="topbar">
+    <span class="brand">✦ schedule</span>
+    <span class="gear" title="settings — coming soon">⚙</span>
+  </div>
+
+  <div class="pagehead">
+    <div class="sparkle">⋆ ˚ ｡ ⋆ ˚ ｡</div>
+    <h1 id="weekday">—</h1>
+    <div class="sub" id="date">—</div>
+  </div>
+
+  <div class="tabs" id="scope-tabs">
+    <span class="tab active" data-scope="day">Day</span>
+    <span class="tab" data-scope="week">Week</span>
+    <span class="tab" data-scope="month">Month</span>
+    <span class="tab" data-scope="year">Year</span>
+  </div>
+
+  <section class="card">
+    <h2><span id="scope-label">To-do · today</span> <span class="n" id="todo-count"></span></h2>
+
+    <div id="todo-list"><!-- rendered by app.js --></div>
+
+    <form class="add-form" id="add-form" autocomplete="off">
+      <input id="add-title" placeholder="add a to-do…" aria-label="to-do title" />
+      <select id="add-priority" aria-label="priority">
+        <option value="">priority</option>
+        <option value="low">low</option>
+        <option value="medium">medium</option>
+        <option value="high">high</option>
+      </select>
+      <button type="submit" title="add">+</button>
+    </form>
+  </section>
+
+  <div class="foot">─── ✿ ───</div>
+</div>
+
+<nav class="nav">
+  <a class="active" href="index.html"><span class="ic">◷</span><span class="lb">Today</span></a>
+  <a class="soon"><span class="ic">▦</span><span class="lb">Calendar</span></a>
+  <a class="soon"><span class="ic">✓</span><span class="lb">To-dos</span></a>
+  <a class="soon"><span class="ic">↻</span><span class="lb">Routines</span></a>
+  <a class="soon"><span class="ic">✎</span><span class="lb">Notes</span></a>
+</nav>
+
+<!-- plain scripts (no modules) so file:// keeps working -->
+<script src="js/store.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
